@@ -1,0 +1,29 @@
+
+Get-MessageTrackingLog -Sender laura.beales@great-yarmouth.gov.uk
+
+Get-MessageTrackingLog -Recipient me@richardhart.co.uk
+
+Get-MessageTrackingLog -MessageId "1a66fcee-0462-4c41-acd5-d05bbcfb1bb4@NCCVMEXHYB03.norfolk.gov.uk
+
+Get-MessageTrackingLog -Sender no-reply@norfolk.gov.uk -Start (Get-Date).AddHours(-1)
+
+Get-MessageTrackingLog -ResultSize Unlimited -Start "12/20/2022 1:30AM" -End "3/28/2015 5:00PM" -EventId "Fail" -Sender "pat@contoso.com"
+
+Get-MessageTrackingLog -Recipients xxxxx@xxxxx.com -Sender @xxxx.com | FL SourceContext
+
+
+
+
+66f10da9-a813-44c7-8145-4e2301922e23
+
+
+
+Get-MessageTrackingLog -Start (Get-Date).AddHours(-1) -ResultSize unlimited | Select-Object eventid,sender,timestamp,connectorid,@{Name="ClientIp";Expression={$_.ClientIp}},@{Name="Recipients";Expression={$_.recipients}},@{Name="RecipientStatus";Expression={$_.recipientstatus}},messagesubject | Export-csv c:\temp\ConnectorStats.csv
+
+Get-MessageTrackingLog -Sender onlineforms@norfolk.gov.uk -Start "12/20/2022 1:30AM" -End "1/6/2023 9:00AM" | Select-Object eventid,sender,timestamp,connectorid,@{Name="ClientIp";Expression={$_.ClientIp}},@{Name="Recipients";Expression={$_.recipients}},@{Name="RecipientStatus";Expression={$_.recipientstatus}},messagesubject | Export-csv c:\temp\MessageTrace.csv
+
+Get-MessageTrackingLog -Start "01/01/2023" -ResultSize unlimited | Select-Object eventid,sender,timestamp,connectorid,@{Name="originalserverip";Expression={$_.original-server-ip}},@{Name="Recipients";Expression={$_.recipients}},@{Name="RecipientStatus";Expression={$_.recipientstatus}},messagesubject | Export-csv c:\temp\ConnectorStats2.csv
+
+
+
+Get-MessageTrackingLog -Start "01/08/2024" -ResultSize unlimited | Select-Object -Property Sender,OriginalClientIp | Export-csv c:\temp\ConnectorStats2.csv
