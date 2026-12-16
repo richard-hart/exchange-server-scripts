@@ -19,7 +19,7 @@ New-EdgeSubscription -FileName C:\Temp\EdgeSubscription.xml - click Y when promp
 Copy the file C:\Temp\EdgeSubscription.xml to the Hub Transport server in D:\Temp
 
 On the Hub Transport server, run the EMS as administrator and type the following:
-New-EdgeSubscription -FileData ([byte[]]$(Get-Content -Path ""D:\Temp\EdgeSubscription.xml"" -Encoding Byte -ReadCount 0)) -Site "siteName" -CreateInboundSendConnector $false -CreateInternetSendConnector $false 
+New-EdgeSubscription -FileData ([byte[]]$(Get-Content -Path "D:\Temp\EdgeSubscription.xml" -Encoding Byte -ReadCount 0)) -Site "siteName" -CreateInboundSendConnector $false -CreateInternetSendConnector $false 
 
 Delete the D:\Temp\EdgeSubscription.xml file when finished
 
